@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1565C0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>शब्बीर नोट बुक - डिजिटल खाता</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --blue-900: #0D3B66;
+      --blue-800: #1565C0;
+      --blue-700: #1D4ED8;
+      --blue-600: #2563EB;
+      --blue-100: #DBEAFE;
+      --blue-50: #EFF6FF;
+      --bg: #F1F5F9;
+      --white: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --green: #16A34A;
+      --green-bg: #DCFCE7;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background: #E2E8F0;
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .view-flex {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 54px;
+      background: linear-gradient(135deg, var(--blue-800), var(--blue-600));
+      color: var(--white);
+      font-size: 1.06rem;
+      font-weight: 700;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(21, 101, 192, 0.28);
+      padding: 0 16px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 50px;
+      background: var(--blue-50);
+      color: var(--blue-800);
+      border: 1.5px solid var(--blue-100);
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 14px;
+      padding: 0 16px;
+    }
+
+    .btn-danger {
+      width: 100%;
+      min-height: 50px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 14px;
+      padding: 0 16px;
+    }
+
+    .btn-received {
+      flex: 1;
+      min-height: 56px;
+      background: var(--green);
+      color: var(--white);
+      font-size: 1.02rem;
+      font-weight: 700;
+      border-radius: 14px;
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-paid {
+      flex: 1;
+      min-height: 56px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 1.02rem;
+      font-weight: 700;
+      border-radius: 14px;
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.25);
+    }
+
+    /* Header */
+    .top-header {
+      background: linear-gradient(135deg, var(--blue-900), var(--blue-800));
+      color: var(--white);
+      padding: 16px 16px 18px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      opacity: 0.88;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Dashboard Summary Cards */
+    .content-pad {
+      padding: 14px 14px 98px;
+      flex: 1;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .summary-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .summary-card .label {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .summary-card .amount {
+      font-size: 1.15rem;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .text-green { color: var(--green); }
+    .text-red { color: var(--red); }
+    .text-blue { color: var(--blue-800); }
+
+    /* Search */
+    .search-box {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      min-height: 50px;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.98rem;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--blue-900);
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    /* Customer List */
+    .customer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .customer-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      cursor: pointer;
+    }
+
+    .customer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .serial-badge {
+      min-width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      color: var(--blue-800);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .customer-info { min-width: 0; }
+
+    .customer-name {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .customer-phone {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .customer-balance {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .bal-amount {
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .bal-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      display: inline-block;
+      margin-top: 3px;
+    }
+
+    .tag-green { background: var(--green-bg); color: var(--green); }
+    .tag-red { background: var(--red-bg); color: var(--red); }
+    .tag-neutral { background: #E2E8F0; color: #475569; }
+
+    /* Sticky Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      z-index: 25;
+    }
+
+    /* Customer Ledger Screen */
+    .ledger-summary {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      gap: 8px;
+    }
+
+    .ledger-summary .lbl {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .ledger-summary .val {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip-btn {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 12px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--blue-800);
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tx-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tx-left { min-width: 0; flex: 1; }
+
+    .tx-type {
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tx-note {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .tx-date {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .tx-amt {
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .del-tx-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #FEF2F2;
+      color: var(--red);
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.center-modal {
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--white);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+      max-height: 90dvh;
+      overflow-y: auto;
+      animation: slideUp 0.18s ease-out;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 400px;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(26px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--blue-900);
+    }
+
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .form-group { margin-bottom: 14px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--blue-900);
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background: #F8FAFC;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--blue-600);
+      background: var(--white);
+    }
+
+    .amount-input {
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* Auth Screen */
+    .auth-wrapper {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(180deg, var(--blue-800) 0%, var(--blue-900) 40%, var(--bg) 40%);
+    }
+
+    .auth-hero {
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .auth-hero .logo-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.18);
+      margin: 0 auto 10px;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+    }
+
+    .auth-card {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .auth-tabs {
+      display: flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      min-height: 42px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .auth-tab.active {
+      background: var(--white);
+      color: var(--blue-800);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .demo-banner {
+      background: #EFF6FF;
+      color: var(--blue-900);
+      border: 1px solid var(--blue-100);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    /* Lock Screen */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, var(--blue-900), var(--blue-800));
+      color: var(--white);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .pin-dots {
+      display: flex;
+      gap: 16px;
+      margin: 22px 0 28px;
+    }
+
+    .pin-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      transition: background 0.15s;
+    }
+
+    .pin-dot.filled {
+      background: var(--white);
+      border-color: var(--white);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 74px);
+      gap: 14px;
+    }
+
+    .key-btn {
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .key-btn.action {
+      font-size: 1.2rem;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Setting rows */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      background: #F8FAFC;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px dashed var(--border);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0F172A;
+      color: var(--white);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 120;
+      box-shadow: var(--shadow);
+      max-width: 90%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- LOCK SCREEN (PIN + Fingerprint) -->
+    <div id="lock-screen" class="lock-screen hidden">
+      <div style="font-size: 2.5rem; margin-bottom: 8px;">🔒</div>
+      <h2 style="font-size: 1.35rem; font-weight: 800;">शब्बीर नोट बुक लॉक है</h2>
+      <p id="lock-subtitle" style="opacity: 0.85; font-size: 0.92rem; margin-top: 4px;">अपना 4-अंकीय पिन दर्ज करें</p>
+
+      <div class="pin-dots" id="pin-dots">
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+      </div>
+
+      <div class="keypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn action" id="bio-unlock-btn" title="फिंगरप्रिंट">👆</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn action" id="pin-back-btn">⌫</button>
+      </div>
+
+      <button type="button" id="forgot-pin-btn" style="margin-top: 24px; background: transparent; color: #DBEAFE; font-size: 0.9rem; text-decoration: underline;">
+        पिन भूल गए? लॉगआउट करें
+      </button>
+    </div>
+
+    <!-- AUTH SCREEN -->
+    <div id="auth-screen" class="auth-wrapper">
+      <div class="auth-hero">
+        <div class="logo-circle">📒</div>
+        <h1 style="font-size: 1.55rem; font-weight: 800;">शब्बीर नोट बुक</h1>
+        <p style="font-size: 0.92rem; opacity: 0.9;">सुरक्षित डिजिटल खाता-बही</p>
+      </div>
+
+      <div class="auth-card">
+        <div id="config-warning" class="demo-banner hidden">
+          ℹ️ <b>प्रीव्यू / लोकल मोड तैयार है:</b> आप बिना लॉगिन किए नीचे दिए बटन से तुरंत ऐप चला सकते हैं। क्लाउड सिंक के लिए कोड में अपना <code>firebaseConfig</code> जोड़ें।
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tab-login">लॉगिन करें</button>
+          <button type="button" class="auth-tab" id="tab-signup">नया खाता बनाएं</button>
+        </div>
+
+        <form id="auth-form">
+          <div class="form-group">
+            <label for="auth-email">ईमेल पता</label>
+            <input type="email" id="auth-email" class="form-control" placeholder="example@gmail.com" required />
+          </div>
+          <div class="form-group">
+            <label for="auth-password">पासवर्ड (कम से कम 6 अक्षर)</label>
+            <input type="password" id="auth-password" class="form-control" placeholder="••••••" minlength="6" required />
+          </div>
+          <button type="submit" class="btn-primary" id="auth-submit-btn">लॉगिन करें</button>
+        </form>
+
+        <button type="button" id="demo-mode-btn" class="btn-secondary" style="margin-top: 12px;">
+          🚀 ऑफ़लाइन / डेमो मोड में शुरू करें
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN APP SHELL -->
+    <div id="app-shell" class="view-flex hidden">
+
+      <!-- HOME VIEW (Customer List + Totals) -->
+      <div id="home-view" class="view-flex">
+        <header class="top-header">
+          <div class="header-row">
+            <div class="brand">
+              <div class="brand-icon">📒</div>
+              <div style="min-width: 0;">
+                <h1>शब्बीर नोट बुक</h1>
+                <p id="user-badge">खाता सुरक्षित है</p>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="icon-btn" id="open-security-btn" title="पिन व फिंगरप्रिंट सुरक्षा">🔐</button>
+              <button type="button" class="icon-btn" id="lock-now-btn" title="ऐप लॉक करें">🔒</button>
+              <button type="button" class="icon-btn" id="logout-btn" title="लॉगआउट">🚪</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="content-pad">
+          <!-- 4 Summary Totals -->
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="label">कुल मिले (जमा)</div>
+              <div class="amount text-green" id="sum-received">₹0</div>
+            </div>
+            <div class="summary-card">
+              <div class="label">कुल दिए (खर्च/उधार)</div>
+              <div class="amount text-red" id="sum-paid">₹0</div>
+            </div>
+            <div class="summary-card">
+              <div class="label">कुल पॉजिटिव बैलेंस (+)</div>
+              <div class="amount text-green" id="sum-positive">₹0</div>
+            </div>
+            <div class="summary-card">
+              <div class="label">कुल नेगेटिव बैलेंस (-)</div>
+              <div class="amount text-red" id="sum-negative">₹0</div>
+            </div>
+          </div>
+
+          <!-- Search -->
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="search-input" placeholder="ग्राहक का नाम, नंबर या क्र. सं. खोजें..." />
+          </div>
+
+          <div class="section-title">
+            <span>ग्राहक सूची</span>
+            <span id="customer-count" style="color: var(--muted); font-size: 0.85rem;">0 ग्राहक</span>
+          </div>
+
+          <div id="customer-list" class="customer-list"></div>
+        </main>
+
+        <div class="bottom-bar">
+          <button type="button" class="btn-primary" id="open-add-customer-btn">
+            ➕ नया ग्राहक जोड़ें
+          </button>
+        </div>
+      </div>
+
+      <!-- LEDGER VIEW (Single Customer Account) -->
+      <div id="ledger-view" class="view-flex hidden">
+        <header class="top-header">
+          <div class="header-row">
+            <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+              <button type="button" class="icon-btn" id="back-home-btn" style="font-size: 1.3rem;">←</button>
+              <div style="min-width: 0;">
+                <h1 id="ledger-cust-name" style="font-size: 1.12rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">ग्राहक</h1>
+                <p id="ledger-cust-meta" style="font-size: 0.8rem; opacity: 0.9;">क्र. सं. #1 • 0000000000</p>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="icon-btn" id="edit-customer-btn" title="नाम/नंबर बदलें">✏️</button>
+              <button type="button" class="icon-btn" id="delete-customer-btn" title="ग्राहक हटाएं">🗑️</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="content-pad">
+          <!-- Customer Wise Balance Summary -->
+          <div class="ledger-summary">
+            <div>
+              <div class="lbl">कुल मिले</div>
+              <div class="val text-green" id="cust-received">₹0</div>
+            </div>
+            <div>
+              <div class="lbl">कुल दिए</div>
+              <div class="val text-red" id="cust-paid">₹0</div>
+            </div>
+            <div>
+              <div class="lbl">नेट बैलेंस</div>
+              <div class="val" id="cust-balance">₹0</div>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <a id="call-cust-link" href="#" class="chip-btn">📞 कॉल करें</a>
+            <button type="button" id="whatsapp-share-btn" class="chip-btn">💬 WhatsApp हिसाब भेजें</button>
+          </div>
+
+          <div class="section-title">
+            <span>लेन-देन का विवरण (खाता)</span>
+            <span id="tx-count" style="color: var(--muted); font-size: 0.85rem;">0 प्रविष्टि</span>
+          </div>
+
+          <div id="tx-list" class="tx-list"></div>
+        </main>
+
+        <div class="bottom-bar">
+          <button type="button" class="btn-received" id="btn-add-received">⬇️ पैसे मिले (+)</button>
+          <button type="button" class="btn-paid" id="btn-add-paid">⬆️ पैसे दिए (-)</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MODAL: ADD / EDIT CUSTOMER -->
+    <div id="customer-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h2 id="cust-modal-title">नया ग्राहक जोड़ें</h2>
+          <button type="button" class="close-btn" data-close="customer-modal">✕</button>
+        </div>
+        <form id="customer-form">
+          <div class="form-group">
+            <label for="cust-name-input">ग्राहक का नाम *</label>
+            <input type="text" id="cust-name-input" class="form-control" placeholder="जैसे: रमेश कुमार" required />
+          </div>
+          <div class="form-group">
+            <label for="cust-phone-input">मोबाइल नंबर *</label>
+            <input type="tel" id="cust-phone-input" class="form-control" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required />
+          </div>
+          <button type="submit" class="btn-primary" id="save-customer-btn">ग्राहक सेव करें</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: ADD TRANSACTION -->
+    <div id="tx-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h2 id="tx-modal-title">पैसे मिले (जमा)</h2>
+          <button type="button" class="close-btn" data-close="tx-modal">✕</button>
+        </div>
+        <form id="tx-form">
+          <div class="form-group">
+            <label for="tx-amount-input">रकम (₹ में) *</label>
+            <input type="number" id="tx-amount-input" class="form-control amount-input" inputmode="decimal" step="0.01" min="0.01" placeholder="₹ 0" required />
+          </div>
+          <div class="form-group">
+            <label for="tx-date-input">तारीख</label>
+            <input type="date" id="tx-date-input" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="tx-note-input">विवरण / नोट (वैकल्पिक)</label>
+            <input type="text" id="tx-note-input" class="form-control" placeholder="जैसे: नकद, UPI, सामान का बिल..." />
+          </div>
+          <button type="submit" class="btn-primary" id="save-tx-btn">हिसाब में जोड़ें</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: SECURITY SETTINGS (PIN + FINGERPRINT) -->
+    <div id="security-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h2>सुरक्षा सेटिंग्स (PIN व फिंगरप्रिंट)</h2>
+          <button type="button" class="close-btn" data-close="security-modal">✕</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div style="font-weight: 700;">4-अंकीय पिन लॉक</div>
+            <div id="pin-status-text" style="font-size: 0.82rem; color: var(--muted);">बंद है</div>
+          </div>
+          <button type="button" id="toggle-pin-btn" class="btn-secondary" style="width: auto; min-height: 42px;">सेट करें</button>
+        </div>
+
+        <div id="pin-setup-box" class="hidden" style="background: #EFF6FF; padding: 14px; border-radius: 14px; margin-bottom: 12px;">
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label for="new-pin-input">नया 4-अंकीय पिन लिखें</label>
+            <input type="password" id="new-pin-input" class="form-control" inputmode="numeric" maxlength="4" placeholder="••••" />
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" id="save-pin-btn" class="btn-primary" style="min-height: 44px;">पिन सेव करें</button>
+            <button type="button" id="remove-pin-btn" class="btn-secondary hidden" style="min-height: 44px; color: var(--red); border-color: #FECACA; background: #FEF2F2;">पिन हटाएं</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div style="font-weight: 700;">फिंगरप्रिंट लॉक (Biometric)</div>
+            <div id="bio-status-text" style="font-size: 0.82rem; color: var(--muted);">जांच हो रही है...</div>
+          </div>
+          <button type="button" id="toggle-bio-btn" class="btn-secondary" style="width: auto; min-height: 42px;">चालू करें</button>
+        </div>
+
+        <p style="font-size: 0.78rem; color: var(--muted); line-height: 1.45;">
+          नोट: एंड्रॉइड मोबाइल पर फिंगरप्रिंट सुरक्षा तभी काम करती है जब ऐप HTTPS (जैसे Firebase Hosting) पर खुला हो और पहले 4-अंकीय पिन सेट हो।
+        </p>
+      </div>
+    </div>
+
+    <!-- MODAL: IN-APP CONFIRMATION -->
+    <div id="confirm-modal" class="modal-backdrop center-modal hidden">
+      <div class="modal-dialog">
+        <h2 id="confirm-title" style="font-size: 1.12rem; font-weight: 800; color: var(--blue-900); margin-bottom: 8px;">पुष्टि करें</h2>
+        <p id="confirm-message" style="font-size: 0.94rem; color: var(--muted); line-height: 1.5; margin-bottom: 18px;"></p>
+        <div style="display: flex; gap: 10px;">
+          <button type="button" id="confirm-cancel-btn" class="btn-secondary">रद्द करें</button>
+          <button type="button" id="confirm-ok-btn" class="btn-danger">हां, हटाएं</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (async function () {
+      "use strict";
+
+      // =========================================================================
+      // 1. FIREBASE CONFIGURATION (क्लाउड के लिए अपनी Firebase डिटेल्स यहाँ डालें)
+      // =========================================================================
+      const firebaseConfig = {
+        apiKey: "AIzaSyDTRpKgtI_VkiRnF8btsJLzu6YoTjVgEuc",
+        authDomain: "shabbir-note-book.firebaseapp.com",
+        projectId: "shabbir-note-book",
+        storageBucket: "shabbir-note-book.firebasestorage.app",
+        messagingSenderId: "874201585579",
+        appId: "1:874201585579:web:7859af04736b342adae4ee",
+        measurementId: "G-1BD644KYVR"
+      };
+
+      const isFirebaseConfigured = Boolean(
+        firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_")
+      );
+
+      // Safe Storage (works even in strict mobile preview iframes)
+      const memStore = {};
+      const safeStorage = {
+        getItem(k) {
+          try { return window.localStorage.getItem(k); } catch { return memStore[k] ?? null; }
+        },
+        setItem(k, v) {
+          memStore[k] = String(v);
+          try { window.localStorage.setItem(k, String(v)); } catch {}
+        },
+        removeItem(k) {
+          delete memStore[k];
+          try { window.localStorage.removeItem(k); } catch {}
+        }
+      };
+
+      const LS_DEMO_DATA = "shabbir_notebook_demo_v1";
+      const LS_DEMO_ACTIVE = "shabbir_notebook_demo_active";
+      const LS_PIN_HASH = "shabbir_notebook_pin_hash";
+      const LS_BIO_CRED = "shabbir_notebook_bio_cred";
+
+      // Firebase handles (loaded dynamically only if configured)
+      let fbAuth = null;
+      let fbDb = null;
+      let fbSdk = null;
+
+      async function initFirebaseIfConfigured() {
+        if (!isFirebaseConfigured) return false;
+        try {
+          const base = "https://www.gstatic.com/firebasejs/13.5.1";
+          const [appMod, authMod, fsMod] = await Promise.all([
+            import(base + "/firebase-app.js"),
+            import(base + "/firebase-auth.js"),
+            import(base + "/firebase-firestore.js")
+          ]);
+          const app = appMod.initializeApp(firebaseConfig);
+          fbAuth = authMod.getAuth(app);
+          try {
+            fbDb = fsMod.initializeFirestore(app, {
+              localCache: fsMod.persistentLocalCache({
+                tabManager: fsMod.persistentMultipleTabManager()
+              })
+            });
+          } catch {
+            fbDb = fsMod.getFirestore(app);
+          }
+          fbSdk = { authMod, fsMod };
+          return true;
+        } catch (err) {
+          console.error("Firebase load failed:", err);
+          return false;
+        }
+      }
+
+      // =========================================================================
+      // APP STATE
+      // =========================================================================
+      const state = {
+        firebaseReady: false,
+        demoMode: false,
+        user: null,
+        authMode: "login",
+        customers: [],
+        activeCustomerId: null,
+        editingCustomerId: null,
+        transactions: [],
+        txType: "received",
+        unsubCustomers: null,
+        unsubTx: null,
+        pinBuffer: "",
+        confirmResolve: null
+      };
+
+      // DOM Helpers
+      const $ = (id) => document.getElementById(id);
+      const show = (id) => $(id).classList.remove("hidden");
+      const hide = (id) => $(id).classList.add("hidden");
+
+      function showToast(msg) {
+        const t = $("toast");
+        t.textContent = msg;
+        show("toast");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => hide("toast"), 2800);
+      }
+
+      function askConfirm({ title, message, okText = "हां, हटाएं" }) {
+        return new Promise((resolve) => {
+          state.confirmResolve = resolve;
+          $("confirm-title").textContent = title;
+          $("confirm-message").textContent = message;
+          $("confirm-ok-btn").textContent = okText;
+          show("confirm-modal");
+        });
+      }
+
+      $("confirm-cancel-btn").addEventListener("click", () => {
+        hide("confirm-modal");
+        if (state.confirmResolve) state.confirmResolve(false);
+        state.confirmResolve = null;
+      });
+
+      $("confirm-ok-btn").addEventListener("click", () => {
+        hide("confirm-modal");
+        if (state.confirmResolve) state.confirmResolve(true);
+        state.confirmResolve = null;
+      });
+
+      function formatINR(num) {
+        const val = Number(num) || 0;
+        return "₹" + Math.abs(val).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+      }
+
+      function formatSignedINR(num) {
+        const val = Number(num) || 0;
+        if (val > 0) return "+" + formatINR(val);
+        if (val < 0) return "-" + formatINR(val);
+        return "₹0";
+      }
+
+      function formatDateHI(isoDate) {
+        if (!isoDate) return "";
+        const parts = isoDate.split("-");
+        if (parts.length !== 3) return isoDate;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
+
+      function todayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function escapeHtml(str = "") {
+        return String(str).replace(/[&<>"']/g, (m) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
+
+      // =========================================================================
+      // SECURITY: PIN + WEBAUTHN FINGERPRINT
+      // =========================================================================
+      async function hashPin(pin) {
+        const raw = "shabbir_salt_" + pin;
+        if (window.crypto && window.crypto.subtle) {
+          const data = new TextEncoder().encode(raw);
+          const digest = await window.crypto.subtle.digest("SHA-256", data);
+          return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+        // Fallback hash for non-HTTPS preview environments
+        let h1 = 0x811c9dc5;
+        for (let i = 0; i < raw.length; i++) {
+          h1 ^= raw.charCodeAt(i);
+          h1 = Math.imul(h1, 0x01000193);
+        }
+        return "fb_" + (h1 >>> 0).toString(16);
+      }
+
+      function bufToBase64Url(buf) {
+        const bytes = new Uint8Array(buf);
+        let bin = "";
+        bytes.forEach((b) => (bin += String.fromCharCode(b)));
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function base64UrlToBuf(str) {
+        const pad = str.length % 4 === 0 ? "" : "=".repeat(4 - (str.length % 4));
+        const b64 = str.replace(/-/g, "+").replace(/_/g, "/") + pad;
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes.buffer;
+      }
+
+      async function isBiometricSupported() {
+        if (!window.PublicKeyCredential || !window.isSecureContext) return false;
+        try {
+          return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+        } catch {
+          return false;
+        }
+      }
+
+      async function registerFingerprint() {
+        const supported = await isBiometricSupported();
+        if (!supported) {
+          showToast("इस डिवाइस या लिंक (HTTPS आवश्यक) पर फिंगरप्रिंट उपलब्ध नहीं है");
+          return;
+        }
+        if (!safeStorage.getItem(LS_PIN_HASH)) {
+          showToast("पहले 4-अंकीय पिन सेट करें");
+          return;
+        }
+        try {
+          const challenge = crypto.getRandomValues(new Uint8Array(32));
+          const userId = crypto.getRandomValues(new Uint8Array(16));
+          const rpObj = { name: "Shabbir Note Book" };
+          if (location.hostname) rpObj.id = location.hostname;
+
+          const cred = await navigator.credentials.create({
+            publicKey: {
+              challenge,
+              rp: rpObj,
+              user: {
+                id: userId,
+                name: state.user?.email || "owner@shabbirnotebook",
+                displayName: "Shabbir Note Book Owner"
+              },
+              pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+              authenticatorSelection: {
+                authenticatorAttachment: "platform",
+                userVerification: "required"
+              },
+              timeout: 60000
+            }
+          });
+          safeStorage.setItem(LS_BIO_CRED, bufToBase64Url(cred.rawId));
+          showToast("फिंगरप्रिंट लॉक चालू हो गया!");
+          refreshSecurityModalUI();
+        } catch (err) {
+          console.error(err);
+          showToast("फिंगरप्रिंट सेट रद्द हो गया");
+        }
+      }
+
+      async function verifyFingerprint() {
+        const credId = safeStorage.getItem(LS_BIO_CRED);
+        if (!credId || !(await isBiometricSupported())) return false;
+        try {
+          const challenge = crypto.getRandomValues(new Uint8Array(32));
+          await navigator.credentials.get({
+            publicKey: {
+              challenge,
+              allowCredentials: [{
+                id: base64UrlToBuf(credId),
+                type: "public-key",
+                transports: ["internal"]
+              }],
+              userVerification: "required",
+              timeout: 60000
+            }
+          });
+          unlockApp();
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function openLockScreenIfEnabled() {
+        const hasPin = Boolean(safeStorage.getItem(LS_PIN_HASH));
+        if (!hasPin) return;
+        state.pinBuffer = "";
+        renderPinDots();
+        const hasBio = Boolean(safeStorage.getItem(LS_BIO_CRED));
+        $("bio-unlock-btn").style.visibility = hasBio ? "visible" : "hidden";
+        show("lock-screen");
+        if (hasBio) {
+          setTimeout(() => verifyFingerprint(), 250);
+        }
+      }
+
+      function unlockApp() {
+        state.pinBuffer = "";
+        renderPinDots();
+        hide("lock-screen");
+      }
+
+      function renderPinDots() {
+        const dots = $("pin-dots").children;
+        for (let i = 0; i < 4; i++) {
+          dots[i].classList.toggle("filled", i < state.pinBuffer.length);
+        }
+      }
+
+      async function handlePinDigit(digit) {
+        if (state.pinBuffer.length >= 4) return;
+        state.pinBuffer += digit;
+        renderPinDots();
+
+        if (state.pinBuffer.length === 4) {
+          const enteredHash = await hashPin(state.pinBuffer);
+          const savedHash = safeStorage.getItem(LS_PIN_HASH);
+          if (enteredHash === savedHash) {
+            unlockApp();
+          } else {
+            showToast("गलत पिन! कृपया दोबारा कोशिश करें");
+            setTimeout(() => {
+              state.pinBuffer = "";
+              renderPinDots();
+            }, 250);
+          }
+        }
+      }
+
+      async function refreshSecurityModalUI() {
+        const hasPin = Boolean(safeStorage.getItem(LS_PIN_HASH));
+        const hasBio = Boolean(safeStorage.getItem(LS_BIO_CRED));
+        const bioSupported = await isBiometricSupported();
+
+        $("pin-status-text").textContent = hasPin ? "चालू है (सुरक्षित)" : "बंद है";
+        $("toggle-pin-btn").textContent = hasPin ? "बदलें / हटाएं" : "सेट करें";
+        if (hasPin) show("remove-pin-btn"); else hide("remove-pin-btn");
+
+        if (!bioSupported) {
+          $("bio-status-text").textContent = "उपलब्ध नहीं (HTTPS / सपोर्टेड फोन आवश्यक)";
+          $("toggle-bio-btn").textContent = "उपलब्ध नहीं";
+          $("toggle-bio-btn").disabled = true;
+        } else {
+          $("toggle-bio-btn").disabled = false;
+          $("bio-status-text").textContent = hasBio ? "चालू है" : "बंद है";
+          $("toggle-bio-btn").textContent = hasBio ? "बंद करें" : "चालू करें";
+        }
+      }
+
+      // =========================================================================
+      // DATA LAYER (CLOUD FIRESTORE + DEMO/LOCAL MODE)
+      // =========================================================================
+      function getDemoStore() {
+        try {
+          const raw = safeStorage.getItem(LS_DEMO_DATA);
+          if (raw) return JSON.parse(raw);
+        } catch {}
+        // Helpful starter sample data on first demo launch
+        const today = todayISO();
+        const sample = {
+          customers: [
+            { id: "c_sample_1", name: "रमेश किराना स्टोर", phone: "9876543210", totalReceived: 2500, totalPaid: 1000, createdAtMs: 1 },
+            { id: "c_sample_2", name: "सुरेश ट्रेडर्स", phone: "9123456780", totalReceived: 1200, totalPaid: 3000, createdAtMs: 2 }
+          ],
+          txs: {
+            c_sample_1: [
+              { id: "t_s1", type: "received", amount: 2500, date: today, note: "नकद जमा", createdAtMs: 10 },
+              { id: "t_s2", type: "paid", amount: 1000, date: today, note: "सामान उधार", createdAtMs: 11 }
+            ],
+            c_sample_2: [
+              { id: "t_s3", type: "paid", amount: 3000, date: today, note: "बिल भुगतान", createdAtMs: 12 },
+              { id: "t_s4", type: "received", amount: 1200, date: today, note: "UPI द्वारा मिले", createdAtMs: 13 }
+            ]
+          }
+        };
+        saveDemoStore(sample);
+        return sample;
+      }
+
+      function saveDemoStore(store) {
+        safeStorage.setItem(LS_DEMO_DATA, JSON.stringify(store));
+      }
+
+      function subscribeCustomers() {
+        if (state.unsubCustomers) { state.unsubCustomers(); state.unsubCustomers = null; }
+
+        if (state.demoMode) {
+          const store = getDemoStore();
+          state.customers = store.customers;
+          renderHome();
+          if (state.activeCustomerId) renderLedgerHeader();
+          return;
+        }
+
+        const { collection, query, orderBy, onSnapshot } = fbSdk.fsMod;
+        const custRef = collection(fbDb, "users", state.user.uid, "customers");
+        const q = query(custRef, orderBy("createdAtMs", "asc"));
+        state.unsubCustomers = onSnapshot(q, (snap) => {
+          state.customers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderHome();
+          if (state.activeCustomerId) renderLedgerHeader();
+        }, (err) => {
+          console.error(err);
+          showToast("क्लाउड डेटा लोड करने में त्रुटि हुई");
+        });
+      }
+
+      function subscribeTransactions(customerId) {
+        if (state.unsubTx) { state.unsubTx(); state.unsubTx = null; }
+
+        if (state.demoMode) {
+          const store = getDemoStore();
+          state.transactions = (store.txs[customerId] || []).slice().sort((a, b) =>
+            (b.date || "").localeCompare(a.date || "") || (b.createdAtMs || 0) - (a.createdAtMs || 0)
+          );
+          renderLedger();
+          return;
+        }
+
+        const { collection, query, orderBy, onSnapshot } = fbSdk.fsMod;
+        const txRef = collection(fbDb, "users", state.user.uid, "customers", customerId, "transactions");
+        // Single-field orderBy avoids composite index requirement
+        const q = query(txRef, orderBy("date", "desc"));
+        state.unsubTx = onSnapshot(q, (snap) => {
+          state.transactions = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) =>
+              (b.date || "").localeCompare(a.date || "") || (b.createdAtMs || 0) - (a.createdAtMs || 0)
+            );
+          renderLedger();
+        }, (err) => {
+          console.error(err);
+          showToast("लेन-देन लोड करने में समस्या आई");
+        });
+      }
+
+      async function saveCustomer(name, phone) {
+        if (state.demoMode) {
+          const store = getDemoStore();
+          if (state.editingCustomerId) {
+            const c = store.customers.find((x) => x.id === state.editingCustomerId);
+            if (c) { c.name = name; c.phone = phone; }
+            showToast("ग्राहक अपडेट हो गया");
+          } else {
+            store.customers.push({
+              id: "c_" + Date.now(),
+              name,
+              phone,
+              totalReceived: 0,
+              totalPaid: 0,
+              createdAtMs: Date.now()
+            });
+            showToast("नया ग्राहक जुड़ गया");
+          }
+          saveDemoStore(store);
+          subscribeCustomers();
+          return;
+        }
+
+        const { collection, doc, addDoc, updateDoc, serverTimestamp } = fbSdk.fsMod;
+        if (state.editingCustomerId) {
+          const ref = doc(fbDb, "users", state.user.uid, "customers", state.editingCustomerId);
+          await updateDoc(ref, { name, phone, updatedAt: serverTimestamp() });
+          showToast("ग्राहक की जानकारी अपडेट हुई");
+        } else {
+          const ref = collection(fbDb, "users", state.user.uid, "customers");
+          await addDoc(ref, {
+            name,
+            phone,
+            totalReceived: 0,
+            totalPaid: 0,
+            createdAtMs: Date.now(),
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          showToast("नया ग्राहक जुड़ गया");
+        }
+      }
+
+      async function removeCustomer(customerId) {
+        if (state.demoMode) {
+          const store = getDemoStore();
+          store.customers = store.customers.filter((c) => c.id !== customerId);
+          delete store.txs[customerId];
+          saveDemoStore(store);
+          subscribeCustomers();
+          return;
+        }
+
+        const { collection, doc, getDocs, writeBatch } = fbSdk.fsMod;
+        const txCol = collection(fbDb, "users", state.user.uid, "customers", customerId, "transactions");
+        const txSnap = await getDocs(txCol);
+        const batch = writeBatch(fbDb);
+        txSnap.docs.forEach((d) => batch.delete(d.ref));
+        batch.delete(doc(fbDb, "users", state.user.uid, "customers", customerId));
+        await batch.commit();
+      }
+
+      async function addTransaction(customerId, type, amount, date, note) {
+        if (state.demoMode) {
+          const store = getDemoStore();
+          const c = store.customers.find((x) => x.id === customerId);
+          if (!c) return;
+          if (!store.txs[customerId]) store.txs[customerId] = [];
+          store.txs[customerId].push({
+            id: "t_" + Date.now(),
+            type,
+            amount,
+            date,
+            note,
+            createdAtMs: Date.now()
+          });
+          if (type === "received") c.totalReceived = (Number(c.totalReceived) || 0) + amount;
+          else c.totalPaid = (Number(c.totalPaid) || 0) + amount;
+
+          saveDemoStore(store);
+          state.customers = store.customers;
+          renderHome();
+          subscribeTransactions(customerId);
+          return;
+        }
+
+        const { collection, doc, writeBatch, increment, serverTimestamp } = fbSdk.fsMod;
+        const batch = writeBatch(fbDb);
+        const txDocRef = doc(collection(fbDb, "users", state.user.uid, "customers", customerId, "transactions"));
+        const custDocRef = doc(fbDb, "users", state.user.uid, "customers", customerId);
+
+        batch.set(txDocRef, {
+          type,
+          amount,
+          date,
+          note,
+          createdAtMs: Date.now(),
+          createdAt: serverTimestamp()
+        });
+
+        batch.update(custDocRef, {
+          [type === "received" ? "totalReceived" : "totalPaid"]: increment(amount),
+          updatedAt: serverTimestamp()
+        });
+
+        await batch.commit();
+      }
+
+      async function removeTransaction(customerId, tx) {
+        if (state.demoMode) {
+          const store = getDemoStore();
+          const c = store.customers.find((x) => x.id === customerId);
+          if (c) {
+            if (tx.type === "received") c.totalReceived = Math.max(0, (Number(c.totalReceived) || 0) - tx.amount);
+            else c.totalPaid = Math.max(0, (Number(c.totalPaid) || 0) - tx.amount);
+          }
+          store.txs[customerId] = (store.txs[customerId] || []).filter((t) => t.id !== tx.id);
+          saveDemoStore(store);
+          state.customers = store.customers;
+          renderHome();
+          subscribeTransactions(customerId);
+          return;
+        }
+
+        const { doc, writeBatch, increment } = fbSdk.fsMod;
+        const batch = writeBatch(fbDb);
+        const txRef = doc(fbDb, "users", state.user.uid, "customers", customerId, "transactions", tx.id);
+        const custRef = doc(fbDb, "users", state.user.uid, "customers", customerId);
+
+        batch.delete(txRef);
+        batch.update(custRef, {
+          [tx.type === "received" ? "totalReceived" : "totalPaid"]: increment(-tx.amount)
+        });
+
+        await batch.commit();
+      }
+
+      // =========================================================================
+      // RENDERING UI
+      // =========================================================================
+      function renderHome() {
+        let totalReceived = 0;
+        let totalPaid = 0;
+        let totalPositive = 0;
+        let totalNegative = 0;
+
+        const numbered = state.customers.map((c, idx) => {
+          const rec = Number(c.totalReceived) || 0;
+          const paid = Number(c.totalPaid) || 0;
+          const bal = rec - paid;
+
+          totalReceived += rec;
+          totalPaid += paid;
+          if (bal > 0) totalPositive += bal;
+          if (bal < 0) totalNegative += bal;
+
+          return { ...c, serial: idx + 1, rec, paid, bal };
+        });
+
+        $("sum-received").textContent = formatINR(totalReceived);
+        $("sum-paid").textContent = formatINR(totalPaid);
+        $("sum-positive").textContent = formatSignedINR(totalPositive);
+        $("sum-negative").textContent = formatSignedINR(totalNegative);
+
+        const q = $("search-input").value.trim().toLowerCase();
+        const filtered = numbered.filter((c) =>
+          (c.name || "").toLowerCase().includes(q) ||
+          (c.phone || "").includes(q) ||
+          String(c.serial) === q
+        );
+
+        $("customer-count").textContent = `${filtered.length} ग्राहक`;
+        const list = $("customer-list");
+
+        if (filtered.length === 0) {
+          list.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size: 2rem; margin-bottom: 6px;">📒</div>
+              <div style="font-weight: 700; color: var(--text);">कोई ग्राहक नहीं मिला</div>
+              <div style="font-size: 0.85rem; margin-top: 4px;">नीचे "➕ नया ग्राहक जोड़ें" बटन दबाएं</div>
+            </div>
+          `;
+          return;
+        }
+
+        list.innerHTML = filtered.map((c) => {
+          let amtClass = "";
+          let tagClass = "tag-neutral";
+          let tagText = "बराबर";
+
+          if (c.bal > 0) {
+            amtClass = "text-green";
+            tagClass = "tag-green";
+            tagText = "पॉजिटिव (+)";
+          } else if (c.bal < 0) {
+            amtClass = "text-red";
+            tagClass = "tag-red";
+            tagText = "नेगेटिव (-)";
+          }
+
+          return `
+            <div class="customer-card" data-cid="${escapeHtml(c.id)}">
+              <div class="customer-left">
+                <div class="serial-badge">${c.serial}</div>
+                <div class="customer-info">
+                  <div class="customer-name">${escapeHtml(c.name)}</div>
+                  <div class="customer-phone">📱 ${escapeHtml(c.phone)}</div>
+                </div>
+              </div>
+              <div class="customer-balance">
+                <div class="bal-amount ${amtClass}">${formatSignedINR(c.bal)}</div>
+                <span class="bal-tag ${tagClass}">${tagText}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        list.querySelectorAll(".customer-card").forEach((el) => {
+          el.addEventListener("click", () => openLedger(el.dataset.cid));
+        });
+      }
+
+      function openLedger(customerId) {
+        state.activeCustomerId = customerId;
+        hide("home-view");
+        show("ledger-view");
+        renderLedgerHeader();
+        subscribeTransactions(customerId);
+      }
+
+      function closeLedger() {
+        if (state.unsubTx) { state.unsubTx(); state.unsubTx = null; }
+        state.activeCustomerId = null;
+        state.transactions = [];
+        hide("ledger-view");
+        show("home-view");
+      }
+
+      function renderLedgerHeader() {
+        const idx = state.customers.findIndex((c) => c.id === state.activeCustomerId);
+        const cust = state.customers[idx];
+        if (!cust) return;
+
+        const rec = Number(cust.totalReceived) || 0;
+        const paid = Number(cust.totalPaid) || 0;
+        const bal = rec - paid;
+
+        $("ledger-cust-name").textContent = cust.name;
+        $("ledger-cust-meta").textContent = `क्र. सं. #${idx + 1} • ${cust.phone}`;
+        $("cust-received").textContent = formatINR(rec);
+        $("cust-paid").textContent = formatINR(paid);
+
+        const balEl = $("cust-balance");
+        balEl.textContent = formatSignedINR(bal);
+        balEl.className = "val " + (bal > 0 ? "text-green" : bal < 0 ? "text-red" : "");
+
+        $("call-cust-link").href = `tel:${cust.phone}`;
+      }
+
+      function renderLedger() {
+        renderLedgerHeader();
+        const list = $("tx-list");
+        $("tx-count").textContent = `${state.transactions.length} प्रविष्टि`;
+
+        if (state.transactions.length === 0) {
+          list.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size: 2rem; margin-bottom: 6px;">🧾</div>
+              <div style="font-weight: 700; color: var(--text);">अभी कोई लेन-देन नहीं है</div>
+              <div style="font-size: 0.85rem; margin-top: 4px;">नीचे "पैसे मिले" या "पैसे दिए" बटन से एंट्री जोड़ें</div>
+            </div>
+          `;
+          return;
+        }
+
+        list.innerHTML = state.transactions.map((tx) => {
+          const isRec = tx.type === "received";
+          const badgeStyle = isRec
+            ? "background: var(--green-bg); color: var(--green);"
+            : "background: var(--red-bg); color: var(--red);";
+          const typeLabel = isRec ? "⬇️ पैसे मिले (+)" : "⬆️ पैसे दिए (-)";
+          const amtClass = isRec ? "text-green" : "text-red";
+          const sign = isRec ? "+" : "-";
+
+          return `
+            <div class="tx-card">
+              <div class="tx-left">
+                <span class="tx-type" style="${badgeStyle}">${typeLabel}</span>
+                <div class="tx-note">${escapeHtml(tx.note || (isRec ? "जमा राशि" : "दिया गया"))}</div>
+                <div class="tx-date">📅 ${escapeHtml(formatDateHI(tx.date))}</div>
+              </div>
+              <div class="tx-right">
+                <div class="tx-amt ${amtClass}">${sign}${formatINR(tx.amount)}</div>
+                <button type="button" class="del-tx-btn" data-txid="${escapeHtml(tx.id)}" title="हटाएं">🗑️</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        list.querySelectorAll(".del-tx-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const tx = state.transactions.find((t) => t.id === btn.dataset.txid);
+            if (!tx) return;
+            const ok = await askConfirm({
+              title: "प्रविष्टि हटाएं?",
+              message: `${formatINR(tx.amount)} की यह प्रविष्टि खाते से हमेशा के लिए हट जाएगी।`
+            });
+            if (!ok) return;
+            try {
+              await removeTransaction(state.activeCustomerId, tx);
+              showToast("प्रविष्टि हटा दी गई");
+            } catch (err) {
+              console.error(err);
+              showToast("हटाने में समस्या आई");
+            }
+          });
+        });
+      }
+
+      // =========================================================================
+      // SESSION START / LOGOUT
+      // =========================================================================
+      function enterApp({ demoMode, user }) {
+        state.demoMode = demoMode;
+        state.user = user || null;
+        $("user-badge").textContent = demoMode
+          ? "ऑफ़लाइन / डेमो मोड"
+          : (user?.email || "क्लाउड से जुड़ा हुआ");
+
+        hide("auth-screen");
+        show("app-shell");
+        show("home-view");
+        hide("ledger-view");
+        subscribeCustomers();
+        openLockScreenIfEnabled();
+      }
+
+      async function performLogout() {
+        if (state.unsubCustomers) { state.unsubCustomers(); state.unsubCustomers = null; }
+        if (state.unsubTx) { state.unsubTx(); state.unsubTx = null; }
+        state.customers = [];
+        state.transactions = [];
+        state.activeCustomerId = null;
+
+        safeStorage.removeItem(LS_DEMO_ACTIVE);
+        if (!state.demoMode && fbAuth && fbSdk) {
+          try { await fbSdk.authMod.signOut(fbAuth); } catch {}
+        }
+        state.demoMode = false;
+        state.user = null;
+        hide("lock-screen");
+        hide("app-shell");
+        show("auth-screen");
+      }
+
+      // =========================================================================
+      // EVENT LISTENERS
+      // =========================================================================
+      // Auth Tabs
+      $("tab-login").addEventListener("click", () => {
+        state.authMode = "login";
+        $("tab-login").classList.add("active");
+        $("tab-signup").classList.remove("active");
+        $("auth-submit-btn").textContent = "लॉगिन करें";
+      });
+
+      $("tab-signup").addEventListener("click", () => {
+        state.authMode = "signup";
+        $("tab-signup").classList.add("active");
+        $("tab-login").classList.remove("active");
+        $("auth-submit-btn").textContent = "नया खाता बनाएं";
+      });
+
+      $("auth-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!state.firebaseReady || !fbAuth) {
+          showToast("Firebase सेट नहीं है। अभी डेमो मोड बटन दबाएं।");
+          return;
+        }
+        const email = $("auth-email").value.trim();
+        const pass = $("auth-password").value;
+        const btn = $("auth-submit-btn");
+        btn.disabled = true;
+        try {
+          const { signInWithEmailAndPassword, createUserWithEmailAndPassword } = fbSdk.authMod;
+          if (state.authMode === "login") {
+            await signInWithEmailAndPassword(fbAuth, email, pass);
+          } else {
+            await createUserWithEmailAndPassword(fbAuth, email, pass);
+          }
+          showToast("सफलतापूर्वक लॉगिन हो गया!");
+        } catch (err) {
+          console.error(err);
+          showToast("ईमेल या पासवर्ड गलत है / नेटवर्क जांचें");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      $("demo-mode-btn").addEventListener("click", () => {
+        safeStorage.setItem(LS_DEMO_ACTIVE, "1");
+        enterApp({ demoMode: true, user: null });
+        showToast("डेमो मोड शुरू हो गया");
+      });
+
+      // Header Actions
+      $("logout-btn").addEventListener("click", async () => {
+        const ok = await askConfirm({
+          title: "लॉगआउट करें?",
+          message: "क्या आप अपने खाते से बाहर निकलना चाहते हैं?",
+          okText: "हां, लॉगआउट करें"
+        });
+        if (ok) performLogout();
+      });
+
+      $("lock-now-btn").addEventListener("click", () => {
+        if (!safeStorage.getItem(LS_PIN_HASH)) {
+          showToast("पहले 🔐 आइकन दबाकर 4-अंकीय पिन सेट करें");
+          return;
+        }
+        openLockScreenIfEnabled();
+      });
+
+      $("open-security-btn").addEventListener("click", async () => {
+        hide("pin-setup-box");
+        await refreshSecurityModalUI();
+        show("security-modal");
+      });
+
+      // Search
+      $("search-input").addEventListener("input", renderHome);
+
+      // Modals close buttons & backdrop click
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => hide(btn.dataset.close));
+      });
+      document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop && backdrop.id !== "confirm-modal") {
+            hide(backdrop.id);
+          }
+        });
+      });
+
+      // Add / Edit Customer
+      $("open-add-customer-btn").addEventListener("click", () => {
+        state.editingCustomerId = null;
+        $("cust-modal-title").textContent = "नया ग्राहक जोड़ें";
+        $("cust-name-input").value = "";
+        $("cust-phone-input").value = "";
+        show("customer-modal");
+        setTimeout(() => $("cust-name-input").focus(), 100);
+      });
+
+      $("edit-customer-btn").addEventListener("click", () => {
+        const cust = state.customers.find((c) => c.id === state.activeCustomerId);
+        if (!cust) return;
+        state.editingCustomerId = cust.id;
+        $("cust-modal-title").textContent = "ग्राहक की जानकारी बदलें";
+        $("cust-name-input").value = cust.name || "";
+        $("cust-phone-input").value = cust.phone || "";
+        show("customer-modal");
+      });
+
+      $("customer-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = $("cust-name-input").value.trim();
+        const phone = $("cust-phone-input").value.replace(/\D/g, "");
+        if (!name) { showToast("कृपया ग्राहक का नाम लिखें"); return; }
+        if (phone.length < 10) { showToast("कृपया सही 10 अंकों का मोबाइल नंबर लिखें"); return; }
+
+        const btn = $("save-customer-btn");
+        btn.disabled = true;
+        try {
+          await saveCustomer(name, phone);
+          hide("customer-modal");
+        } catch (err) {
+          console.error(err);
+          showToast("ग्राहक सेव नहीं हो सका");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      $("delete-customer-btn").addEventListener("click", async () => {
+        const cust = state.customers.find((c) => c.id === state.activeCustomerId);
+        if (!cust) return;
+        const ok = await askConfirm({
+          title: "ग्राहक हटाएं?",
+          message: `"${cust.name}" और उनके सभी लेन-देन हमेशा के लिए हट जाएंगे।`
+        });
+        if (!ok) return;
+        try {
+          await removeCustomer(cust.id);
+          closeLedger();
+          showToast("ग्राहक हटा दिया गया");
+        } catch (err) {
+          console.error(err);
+          showToast("ग्राहक हटाने में त्रुटि हुई");
+        }
+      });
+
+      // Back to Home
+      $("back-home-btn").addEventListener("click", closeLedger);
+
+      // WhatsApp Share
+      $("whatsapp-share-btn").addEventListener("click", () => {
+        const cust = state.customers.find((c) => c.id === state.activeCustomerId);
+        if (!cust) return;
+        const rec = Number(cust.totalReceived) || 0;
+        const paid = Number(cust.totalPaid) || 0;
+        const bal = rec - paid;
+        const msg =
+          `*शब्बीर नोट बुक - खाता विवरण*\n` +
+          `ग्राहक: ${cust.name}\n` +
+          `कुल मिले: ${formatINR(rec)}\n` +
+          `कुल दिए: ${formatINR(paid)}\n` +
+          `नेट बैलेंस: ${formatSignedINR(bal)}`;
+        const cleanPhone = (cust.phone || "").replace(/\D/g, "");
+        const waPhone = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
+        const url = `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      // Add Transaction Modal
+      function openTxModal(type) {
+        state.txType = type;
+        $("tx-modal-title").textContent = type === "received"
+          ? "⬇️ पैसे मिले (जमा)"
+          : "⬆️ पैसे दिए (उधार/भुगतान)";
+        $("tx-amount-input").value = "";
+        $("tx-date-input").value = todayISO();
+        $("tx-note-input").value = "";
+        show("tx-modal");
+        setTimeout(() => $("tx-amount-input").focus(), 100);
+      }
+
+      $("btn-add-received").addEventListener("click", () => openTxModal("received"));
+      $("btn-add-paid").addEventListener("click", () => openTxModal("paid"));
+
+      $("tx-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const amount = parseFloat($("tx-amount-input").value);
+        const date = $("tx-date-input").value || todayISO();
+        const note = $("tx-note-input").value.trim();
+
+        if (!amount || amount <= 0) {
+          showToast("कृपया सही रकम दर्ज करें");
+          return;
+        }
+        const btn = $("save-tx-btn");
+        btn.disabled = true;
+        try {
+          await addTransaction(state.activeCustomerId, state.txType, amount, date, note);
+          hide("tx-modal");
+          showToast("लेन-देन सफलतापूर्वक जुड़ गया!");
+        } catch (err) {
+          console.error(err);
+          showToast("लेन-देन सेव नहीं हो सका");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // PIN Keypad & Security Settings
+      document.querySelectorAll(".key-btn[data-key]").forEach((btn) => {
+        btn.addEventListener("click", () => handlePinDigit(btn.dataset.key));
+      });
+
+      $("pin-back-btn").addEventListener("click", () => {
+        state.pinBuffer = state.pinBuffer.slice(0, -1);
+        renderPinDots();
+      });
+
+      $("bio-unlock-btn").addEventListener("click", verifyFingerprint);
+
+      $("forgot-pin-btn").addEventListener("click", async () => {
+        const ok = await askConfirm({
+          title: "पिन रीसेट व लॉगआउट?",
+          message: "ऐप का पिन हट जाएगा और आप लॉगिन स्क्रीन पर चले जाएंगे।",
+          okText: "हां, रीसेट करें"
+        });
+        if (!ok) return;
+        safeStorage.removeItem(LS_PIN_HASH);
+        safeStorage.removeItem(LS_BIO_CRED);
+        await performLogout();
+      });
+
+      $("toggle-pin-btn").addEventListener("click", () => {
+        $("pin-setup-box").classList.toggle("hidden");
+        $("new-pin-input").value = "";
+      });
+
+      $("save-pin-btn").addEventListener("click", async () => {
+        const pin = $("new-pin-input").value.replace(/\D/g, "");
+        if (pin.length !== 4) {
+          showToast("कृपया पूरे 4 अंकों का पिन लिखें");
+          return;
+        }
+        safeStorage.setItem(LS_PIN_HASH, await hashPin(pin));
+        hide("pin-setup-box");
+        showToast("4-अंकीय पिन सेट हो गया!");
+        refreshSecurityModalUI();
+      });
+
+      $("remove-pin-btn").addEventListener("click", () => {
+        safeStorage.removeItem(LS_PIN_HASH);
+        safeStorage.removeItem(LS_BIO_CRED);
+        hide("pin-setup-box");
+        showToast("पिन और फिंगरप्रिंट लॉक हटा दिए गए");
+        refreshSecurityModalUI();
+      });
+
+      $("toggle-bio-btn").addEventListener("click", async () => {
+        if (safeStorage.getItem(LS_BIO_CRED)) {
+          safeStorage.removeItem(LS_BIO_CRED);
+          showToast("फिंगरप्रिंट लॉक बंद हो गया");
+          refreshSecurityModalUI();
+        } else {
+          await registerFingerprint();
+        }
+      });
+
+      // =========================================================================
+      // BOOTSTRAP APP
+      // =========================================================================
+      state.firebaseReady = await initFirebaseIfConfigured();
+
+      if (!state.firebaseReady) {
+        show("config-warning");
+        if (safeStorage.getItem(LS_DEMO_ACTIVE) === "1") {
+          enterApp({ demoMode: true, user: null });
+        }
+      } else {
+        fbSdk.authMod.onAuthStateChanged(fbAuth, (user) => {
+          if (user) {
+            enterApp({ demoMode: false, user });
+          } else if (safeStorage.getItem(LS_DEMO_ACTIVE) === "1") {
+            enterApp({ demoMode: true, user: null });
+          } else {
+            hide("app-shell");
+            show("auth-screen");
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
